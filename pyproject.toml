@@ -1,0 +1,25 @@
+[project]
+name = "seatline-mcp"
+version = "0.1.0"
+description = "A read-only MCP server that gives an AI agent standard access to live Seatline flight and booking data."
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.3,<3", "httpx>=0.27", "pydantic>=2.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+seatline-mcp = "seatline_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["tests"]
+testpaths = ["tests"]
+markers = ["live: needs a running Seatline stack (set SEATLINE_URL, SEATLINE_EMAIL, SEATLINE_PASSWORD)"]

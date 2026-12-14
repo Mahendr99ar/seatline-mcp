@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "seatline": {
+      "command": "seatline-mcp",
+      "env": {
+        "SEATLINE_URL": "http://localhost:8080",
+        "SEATLINE_EMAIL": "customer@example.com",
+        "SEATLINE_PASSWORD": "set-your-own"
+      }
+    }
+  }
+}
